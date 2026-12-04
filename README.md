@@ -4,7 +4,8 @@
 
 ### 3 秒看懂它能为你带来什么
 
-- **纯中文大白话操作**：不记英文命令、不写代码，在豆包工作桌面端、谷歌 Antigravity、WorkBuddy、Claude Code、Codex 里直接说话就能干活。
+- **纯中文大白话操作**：不记英文命令、不写代码，在**小豆（豆包旗下手机端 Personal Agent）、豆包工作桌面端、谷歌 Antigravity、WorkBuddy、Claude Code、Codex** 里直接说话就能干活。
+- **手机端随时随地指挥**：装进字节全新 Personal Agent **「小豆」** 后，出门在外掏出手机发条语音，就能拆爆款、查涨粉、盯评论区客户与差评。
 - **直击电商增长与变现**：**挂车带货视频照样扒评论区痛点**、**每日真实涨粉归因与 Excel 复盘**、**评论区准客户与差评哨兵**、**24 小时自动发橱窗商品卡的 AI 分身**。
 - **商业级防翻车护栏**：内置**口语差评强风控**（遇骂人投诉自动闭嘴）、**占位符死链拦截**、**全部写操作二次确认**，绝不擅自发视频或乱回评论。
 - **双轮 RSI 自进化体系**：**24 小时无感自动探测 + GitHub 云端哨兵全天候盯梢**，抖音官方一改版第一时间感知适配，越用越稳。
@@ -23,7 +24,7 @@
 
 ### 方式一：通过仓库链接自动安装（推荐）
 
-打开**豆包工作桌面端、谷歌 Antigravity、WorkBuddy、Claude Code、Codex** 等支持 Skill 的 AI 助手，将下方指令直接复制发送：
+打开**小豆（手机端 Personal Agent）、豆包工作桌面端、谷歌 Antigravity、WorkBuddy、Claude Code、Codex** 等支持 Skill 的 AI 助手，将下方指令直接复制发送：
 
 ```text
 先帮我安装抖音开放CLI，按这份安装指南装：https://lf-aihub.douyinpic.com/obj/developer/douyin-open-cli/douyin-open-cli-installation-guide.md ，装好后帮我登录，把二维码给我扫。
@@ -51,6 +52,32 @@
 - 核心功能仅依赖 **Python 3.10+** 标准库，无需安装浏览器爬虫等重型组件；
 - 使用大视频压缩或人声提取功能时，按需调用本机 `ffmpeg`；
 - 本地验收并打包自建 AI 分身代码包时，按需调用 **Node.js 18+**。
+
+---
+
+## 手机端实战演示：接入字节「小豆」随时随地指挥
+
+将抖音开放 CLI 与本工具箱安装到字节豆包旗下全新 Personal Agent **「小豆」** 后，**不再受限于电脑前**——出门在外掏出手机打字或按住说话，即可随时驱动整套抖音运营工具箱：
+
+<table>
+  <tr>
+    <td align="center" width="24%">
+      <img src="assets/xiaodou-icon.jpg" width="120" alt="字节小豆 Personal Agent" /><br /><br />
+      <b>字节「小豆」</b><br />
+      豆包旗下手机端 Personal Agent，装好一次即可全天候随身调用
+    </td>
+    <td align="center" width="38%">
+      <img src="assets/xiaodou-install.jpg" width="260" alt="小豆手机端一键安装实测" /><br />
+      <b>手机端一句指令自动安装</b><br />
+      直接复制仓库链接发送，自动核验 CLI 并完成全局安装
+    </td>
+    <td align="center" width="38%">
+      <img src="assets/xiaodou-run.jpg" width="260" alt="小豆手机端大白话实战实测" /><br />
+      <b>手机端大白话实战执行</b><br />
+      直接说话下指令，严守真实口径、自动补全互动并直出结论
+    </td>
+  </tr>
+</table>
 
 ---
 
