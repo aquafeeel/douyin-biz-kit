@@ -1,6 +1,6 @@
 {
-  "captured_at": "2026-12-04T14:13:04.073601+00:00",
-  "cli_version": "1.0.10",
+  "captured_at": "2026-12-04T16:12:01.301102+00:00",
+  "cli_version": "1.0.12",
   "command_tree": {
     "<root>": [
       "--help",
@@ -26,237 +26,6 @@
       "--help",
       "--output"
     ],
-    "avatar": [
-      "--help"
-    ],
-    "avatar agreement": [
-      "--help"
-    ],
-    "avatar agreement confirm": [
-      "--agreed",
-      "--data",
-      "--debug",
-      "--debug-unsafe",
-      "--dry-run",
-      "--help",
-      "--output",
-      "--yes"
-    ],
-    "avatar biz": [
-      "--help"
-    ],
-    "avatar biz activate": [
-      "--biz-id",
-      "--data",
-      "--debug",
-      "--debug-unsafe",
-      "--disable-avatar-entry",
-      "--dry-run",
-      "--help",
-      "--is-douyin-cli-external-biz-id",
-      "--output",
-      "--source",
-      "--yes"
-    ],
-    "avatar biz close": [
-      "--biz-id",
-      "--data",
-      "--debug",
-      "--debug-unsafe",
-      "--dry-run",
-      "--help",
-      "--output",
-      "--source",
-      "--yes"
-    ],
-    "avatar biz list": [
-      "--data",
-      "--debug",
-      "--debug-unsafe",
-      "--dry-run",
-      "--help",
-      "--output",
-      "--source",
-      "--yes"
-    ],
-    "avatar biz runtime": [
-      "--help"
-    ],
-    "avatar comment": [
-      "--help"
-    ],
-    "avatar comment create": [
-      "--comment",
-      "--comment-text",
-      "--create-comment-extra",
-      "--data",
-      "--debug",
-      "--debug-unsafe",
-      "--dry-run",
-      "--help",
-      "--output",
-      "--rich-text-extra",
-      "--yes"
-    ],
-    "avatar create": [
-      "--async-generate-profile",
-      "--biz-extra",
-      "--data",
-      "--debug",
-      "--debug-unsafe",
-      "--dry-run",
-      "--help",
-      "--ignore-auth-check",
-      "--output",
-      "--profile",
-      "--yes"
-    ],
-    "avatar message": [
-      "--help"
-    ],
-    "avatar message send": [
-      "--biz-id",
-      "--content",
-      "--data",
-      "--debug",
-      "--debug-unsafe",
-      "--dry-run",
-      "--help",
-      "--output",
-      "--params",
-      "--role-type",
-      "--user-id",
-      "--yes"
-    ],
-    "avatar profile": [
-      "--help"
-    ],
-    "avatar profile get": [
-      "--data",
-      "--debug",
-      "--debug-unsafe",
-      "--dry-run",
-      "--help",
-      "--output",
-      "--yes"
-    ],
-    "avatar profile update": [
-      "--data",
-      "--debug",
-      "--debug-unsafe",
-      "--dry-run",
-      "--help",
-      "--output",
-      "--profile",
-      "--yes"
-    ],
-    "avatar voice": [
-      "--help"
-    ],
-    "avatar voice config": [
-      "--data",
-      "--debug",
-      "--debug-unsafe",
-      "--dry-run",
-      "--help",
-      "--output",
-      "--yes"
-    ],
-    "avatar voice create": [
-      "--audio-data",
-      "--audio-format",
-      "--audio-text",
-      "--data",
-      "--debug",
-      "--debug-unsafe",
-      "--dry-run",
-      "--help",
-      "--output",
-      "--yes"
-    ],
-    "avatar voice preview": [
-      "--data",
-      "--debug",
-      "--debug-unsafe",
-      "--dry-run",
-      "--help",
-      "--input",
-      "--output",
-      "--yes"
-    ],
-    "avatar voice query": [
-      "--data",
-      "--debug",
-      "--debug-unsafe",
-      "--dry-run",
-      "--help",
-      "--output",
-      "--yes"
-    ],
-    "comment": [
-      "--help"
-    ],
-    "comment list": [
-      "--data",
-      "--dry-run",
-      "--help",
-      "--output",
-      "--page-size",
-      "--page-token",
-      "--video-id",
-      "--yes"
-    ],
-    "comment reply-list": [
-      "--comment-id",
-      "--data",
-      "--dry-run",
-      "--help",
-      "--output",
-      "--page-size",
-      "--page-token",
-      "--video-id",
-      "--yes"
-    ],
-    "history": [
-      "--help"
-    ],
-    "history comment": [
-      "--app-id",
-      "--count",
-      "--data",
-      "--debug",
-      "--debug-unsafe",
-      "--dry-run",
-      "--end-time",
-      "--help",
-      "--output",
-      "--start-time",
-      "--yes"
-    ],
-    "history live": [
-      "--count",
-      "--cursor",
-      "--data",
-      "--debug",
-      "--debug-unsafe",
-      "--dry-run",
-      "--help",
-      "--output",
-      "--yes"
-    ],
-    "history video": [
-      "--count",
-      "--data",
-      "--debug",
-      "--debug-unsafe",
-      "--dry-run",
-      "--extra",
-      "--help",
-      "--max-time",
-      "--min-time",
-      "--output",
-      "--yes"
-    ],
     "self": [
       "--help"
     ],
@@ -280,65 +49,8 @@
       "--output",
       "--yes"
     ],
-    "user following": [
-      "--count",
-      "--data",
-      "--debug",
-      "--debug-unsafe",
-      "--dry-run",
-      "--extra",
-      "--help",
-      "--max-time",
-      "--min-time",
-      "--output",
-      "--yes"
-    ],
-    "user likes": [
-      "--count",
-      "--data",
-      "--debug",
-      "--debug-unsafe",
-      "--dry-run",
-      "--extra",
-      "--help",
-      "--max-time",
-      "--min-time",
-      "--output",
-      "--yes"
-    ],
-    "user mutuals": [
-      "--count",
-      "--data",
-      "--debug",
-      "--debug-unsafe",
-      "--dry-run",
-      "--help",
-      "--offset",
-      "--output",
-      "--yes"
-    ],
-    "user profile": [
-      "--data",
-      "--debug",
-      "--debug-unsafe",
-      "--dry-run",
-      "--extra",
-      "--help",
-      "--output",
-      "--yes"
-    ],
     "video": [
       "--help"
-    ],
-    "video get": [
-      "--data",
-      "--debug",
-      "--debug-unsafe",
-      "--dry-run",
-      "--help",
-      "--output",
-      "--video-id",
-      "--yes"
     ],
     "video list": [
       "--count",
@@ -377,14 +89,12 @@
   },
   "official_docs_sha": {
     "references/auth.md": "2fb7cb23a9919186",
-    "references/avatar.md": "f6e9711f0bd36f2c",
-    "references/cli.md": "555eb35b88e917ad",
-    "references/comment.md": "6908d42a21aaf457",
-    "references/history.md": "915008590a74775f",
-    "references/search.md": "496edaff3164805f",
+    "references/avatar.md": "eb11fd09606df6b7",
+    "references/cli.md": "80cf1d2dcf3fcc94",
+    "references/comment.md": "c06ebe768a5e498e",
+    "references/history.md": "2941d00c2791a55e",
     "references/user.md": "6269fc747fa2418b",
-    "references/video/publish.md": "578ab8b64d38768f",
     "references/video/read.md": "f08fd0573aef4e3c",
-    "SKILL.md": "acb0cdefd21db594"
+    "SKILL.md": "0de476b1ba434190"
   }
 }

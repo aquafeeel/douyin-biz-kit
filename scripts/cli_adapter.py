@@ -202,6 +202,14 @@ def unwrap_cli_response(raw: dict[str, Any]) -> CliResponse:
         msg = str(err.get("message") or "CLI 请求失败")
         if isinstance(data, dict):
             log_id = str(data.get("log_id") or data.get("logid") or "")
+        # 统一识别抖音官方服务端熔断/下线（err_no=28001056）或新版本 CLI 移除命令
+        if "28001056" in msg or "该能力API已下线" in msg or "unknown command" in msg:
+            code = "DOUYIN_API_OFFLINE"
+            msg = (
+                "抖音官方服务端或当前版本 CLI 已临时下线该接口（v1.0.12 紧急收口），并非本工具箱故障。"
+                "请等待抖音官方重新开放，或运行「体检一下抖音工具箱」关注云端哨兵恢复通知。"
+                f"（原始返回: {msg}）"
+            )
         raise DouyinCliError(
             message=msg,
             code=code,
