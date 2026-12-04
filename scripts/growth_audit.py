@@ -104,6 +104,20 @@ def _fetch_all_my_works(max_pages: int = 15) -> list[dict[str, Any]]:
                 or info.get("Desc")
                 or ""
             ).replace("\n", " ").strip()
+            collect_pct = round(collect / base * 100, 2)
+            comment_pct = round(comment / base * 100, 2)
+            share_pct = round(share / base * 100, 2)
+            # 粗分内容类型，方便老板在 Excel / 飞书表里一眼看清哪类内容最吃香
+            if digg < 10:
+                content_type_tag = "低流量样本"
+            elif share_pct >= 50.0:
+                content_type_tag = "社交传播型"
+            elif collect_pct >= 25.0:
+                content_type_tag = "资料干货型"
+            elif comment_pct >= 15.0:
+                content_type_tag = "争议讨论型"
+            else:
+                content_type_tag = "常规内容"
             works.append(
                 {
                     "item_id": vid,
@@ -113,9 +127,10 @@ def _fetch_all_my_works(max_pages: int = 15) -> list[dict[str, Any]]:
                     "comment": comment,
                     "collect": collect,
                     "share": share,
-                    "collect_pct": round(collect / base * 100, 2),
-                    "comment_pct": round(comment / base * 100, 2),
-                    "share_pct": round(share / base * 100, 2),
+                    "collect_pct": collect_pct,
+                    "comment_pct": comment_pct,
+                    "share_pct": share_pct,
+                    "content_type_tag": content_type_tag,
                 }
             )
 
@@ -240,6 +255,7 @@ def cmd_snapshot(out_dir: Path) -> dict[str, Any]:
     fieldnames = [
         "item_id",
         "title",
+        "content_type_tag",
         "create_time",
         "digg",
         "comment",
