@@ -23,7 +23,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from cli_adapter import DouyinCliError, run_cli
+from cli_adapter import DouyinCliError, get_cli_version, has_cli_command, run_cli
 
 logger = logging.getLogger("biz_publish")
 
@@ -178,6 +178,14 @@ def cmd_prepare_video(args: argparse.Namespace) -> dict[str, Any]:
     uploaded_image_id = ""
 
     if args.confirm_upload:
+        if not has_cli_command(["video", "upload"]) or not has_cli_command(["video", "publish"]):
+            raise DouyinCliError(
+                message=(
+                    f"当前本机抖音开放 CLI（v{get_cli_version()}）已由官方移除 video upload / video publish 命令，"
+                    "无法通过命令行上传投稿；你仍可使用 compress 压制视频后前往抖音创作者中心网页发布。"
+                ),
+                code="CLI_PUBLISH_REMOVED",
+            )
         logger.info("已获上传确认，开始上传视频: %s (%.2f MB)", video_path.name, size_mb)
         v_resp = run_cli(["video", "upload", "--file", str(video_path), "--yes"], is_write=True, timeout=135)
         v_obj = v_resp.payload.get("video") or v_resp.payload
@@ -234,6 +242,15 @@ def cmd_prepare_slides(args: argparse.Namespace) -> dict[str, Any]:
 
     out_dir = Path(args.out_dir).resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
+
+    if args.confirm_upload and (not has_cli_command(["video", "upload-image"]) or not has_cli_command(["video", "publish"])):
+        raise DouyinCliError(
+            message=(
+                f"当前本机抖音开放 CLI（v{get_cli_version()}）已由官方移除 video upload-image / video publish 命令，"
+                "无法通过命令行上传图文投稿；请前往抖音创作者中心网页发布。"
+            ),
+            code="CLI_PUBLISH_REMOVED",
+        )
 
     clips: list[dict[str, Any]] = []
     for idx, img_path in enumerate(image_paths):

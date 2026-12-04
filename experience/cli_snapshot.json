@@ -1,6 +1,6 @@
 {
-  "captured_at": "2026-12-04T13:55:00.873187+00:00",
-  "cli_version": "1.0.8",
+  "captured_at": "2026-12-04T14:13:04.073601+00:00",
+  "cli_version": "1.0.10",
   "command_tree": {
     "<root>": [
       "--help",
@@ -196,16 +196,6 @@
     "comment": [
       "--help"
     ],
-    "comment create": [
-      "--data",
-      "--dry-run",
-      "--help",
-      "--output",
-      "--text",
-      "--text-file",
-      "--video-id",
-      "--yes"
-    ],
     "comment list": [
       "--data",
       "--dry-run",
@@ -213,17 +203,6 @@
       "--output",
       "--page-size",
       "--page-token",
-      "--video-id",
-      "--yes"
-    ],
-    "comment reply": [
-      "--comment-id",
-      "--data",
-      "--dry-run",
-      "--help",
-      "--output",
-      "--text",
-      "--text-file",
       "--video-id",
       "--yes"
     ],
@@ -265,18 +244,6 @@
       "--output",
       "--yes"
     ],
-    "history search": [
-      "--count",
-      "--data",
-      "--debug",
-      "--debug-unsafe",
-      "--dry-run",
-      "--end-time",
-      "--help",
-      "--output",
-      "--start-time",
-      "--yes"
-    ],
     "history video": [
       "--count",
       "--data",
@@ -287,79 +254,6 @@
       "--help",
       "--max-time",
       "--min-time",
-      "--output",
-      "--yes"
-    ],
-    "search": [
-      "--help"
-    ],
-    "search all": [
-      "--count",
-      "--cursor",
-      "--data",
-      "--debug",
-      "--debug-unsafe",
-      "--dry-run",
-      "--duration",
-      "--help",
-      "--keyword",
-      "--output",
-      "--publish-time",
-      "--search-id",
-      "--sort-type",
-      "--yes"
-    ],
-    "search image-text": [
-      "--content-type",
-      "--count",
-      "--cursor",
-      "--data",
-      "--debug",
-      "--debug-unsafe",
-      "--dry-run",
-      "--help",
-      "--keyword",
-      "--output",
-      "--search-id",
-      "--sort-type",
-      "--yes"
-    ],
-    "search users": [
-      "--count",
-      "--cursor",
-      "--data",
-      "--debug",
-      "--debug-unsafe",
-      "--dry-run",
-      "--filter",
-      "--help",
-      "--keyword",
-      "--output",
-      "--search-id",
-      "--yes"
-    ],
-    "search video": [
-      "--count",
-      "--cursor",
-      "--data",
-      "--debug",
-      "--debug-unsafe",
-      "--dry-run",
-      "--help",
-      "--keyword",
-      "--output",
-      "--publish-time",
-      "--search-id",
-      "--sort-type",
-      "--yes"
-    ],
-    "search vision": [
-      "--data",
-      "--debug",
-      "--device-context",
-      "--dry-run",
-      "--help",
-      "--image",
       "--output",
       "--yes"
     ],
@@ -470,18 +364,6 @@
       "--video-id",
       "--yes"
     ],
-    "video publish": [
-      "--data",
-      "--debug",
-      "--dry-run",
-      "--file",
-      "--help",
-      "--output",
-      "--retries",
-      "--title",
-      "--video-id",
-      "--yes"
-    ],
     "video text": [
       "--data",
       "--debug",
@@ -490,16 +372,6 @@
       "--help",
       "--output",
       "--video-id",
-      "--yes"
-    ],
-    "video upload": [
-      "--data",
-      "--debug",
-      "--dry-run",
-      "--file",
-      "--help",
-      "--output",
-      "--retries",
       "--yes"
     ]
   },

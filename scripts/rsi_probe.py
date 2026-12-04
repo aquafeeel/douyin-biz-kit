@@ -29,6 +29,7 @@ from typing import Any
 from cli_adapter import (
     DouyinCliError,
     get_cli_version,
+    has_cli_command,
     resolve_cli_binary,
     resolve_official_skill_dir,
     run_cli,
@@ -419,24 +420,32 @@ def cmd_probe() -> dict[str, Any]:
     """
     全只读真实接口契约探针：
     检查核心商业接口的可用性、wrapper_style 及关键字段是否漂移。
+    自动适配 v1.0.10+（若官方已移除 search 分组，则自动跳过 search 探针并改用 video list 样本探测 comment list）。
     """
-    probes: list[tuple[str, list[str]]] = [
-        ("user profile", ["user", "profile"]),
-        ("user follower-count", ["user", "follower-count"]),
-        ("video list", ["video", "list", "--count", "2"]),
-        ("search video", ["search", "video", "--keyword", "AI编程", "--count", "2"]),
-        ("search image-text", ["search", "image-text", "--keyword", "AI编程", "--count", "2"]),
-        ("search all", ["search", "all", "--keyword", "AI编程", "--count", "2", "--duration", "1~5"]),
-        ("high-code-avatar get", ["high-code-avatar", "get"]),
-        ("avatar biz list", ["avatar", "biz", "list"]),
-        ("avatar voice config", ["avatar", "voice", "config"]),
+    probes: list[tuple[str, list[str], list[str]]] = [
+        ("user profile", ["user", "profile"], ["user", "profile"]),
+        ("user follower-count", ["user", "follower-count"], ["user", "follower-count"]),
+        ("video list", ["video", "list", "--count", "2"], ["video", "list"]),
+        ("search video", ["search", "video", "--keyword", "AI编程", "--count", "2"], ["search", "video"]),
+        ("search image-text", ["search", "image-text", "--keyword", "AI编程", "--count", "2"], ["search", "image-text"]),
+        ("search all", ["search", "all", "--keyword", "AI编程", "--count", "2", "--duration", "1~5"], ["search", "all"]),
+        ("high-code-avatar get", ["high-code-avatar", "get"], ["high-code-avatar", "get"]),
+        ("avatar biz list", ["avatar", "biz", "list"], ["avatar", "biz", "list"]),
+        ("avatar voice config", ["avatar", "voice", "config"], ["avatar", "voice", "config"]),
     ]
 
     results: dict[str, Any] = {}
     sample_vid: str | None = None
     drift_alerts: list[dict[str, Any]] = []
 
-    for name, args in probes:
+    for name, args, cmd_check_path in probes:
+        if not has_cli_command(cmd_check_path):
+            results[name] = {
+                "ok": True,
+                "skipped": True,
+                "reason": "当前 CLI 版本已移除或未开放该子命令",
+            }
+            continue
         try:
             resp = run_cli(args, timeout=30, is_write=False, max_read_retries=1)
             keys = sorted(resp.payload.keys()) if isinstance(resp.payload, dict) else []
@@ -449,6 +458,12 @@ def cmd_probe() -> dict[str, Any]:
                 vlist = resp.payload.get("video_list") or []
                 if isinstance(vlist, list) and vlist:
                     sample_vid = str(vlist[0].get("item_id") or "")
+            elif name == "video list" and not sample_vid:
+                alist = resp.payload.get("AwemeList") or []
+                if isinstance(alist, list) and alist:
+                    item_info = alist[0].get("ItemInfo") or alist[0]
+                    base_info = item_info.get("BaseInfo") or item_info
+                    sample_vid = str(base_info.get("Id") or "")
         except DouyinCliError as err:
             results[name] = {
                 "ok": False,

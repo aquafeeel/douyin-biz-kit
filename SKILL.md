@@ -4,8 +4,8 @@ description: "大师兄 · 抖音商业增长工具箱（AI邪修实验室出品
 metadata:
   author: "大师兄（AI邪修实验室）"
   repository: "https://github.com/aquafeeel/douyin-biz-kit"
-  version: "1.3.0"
-  min_cli_version: "1.0.8"
+  version: "1.4.0"
+  min_cli_version: "1.0.10"
 ---
 
 # 大师兄 · 抖音商业增长工具箱（AI邪修实验室出品）
@@ -47,13 +47,12 @@ metadata:
 
 | 老板平时怎么说 | 你实际做什么 | 读哪份内部指南 | 后台脚本 |
 | --- | --- | --- | --- |
-| “帮我拆一下这条抖音” / “看看这条带货视频评论区大家在问啥” | 拆解爆款脚本、提炼买家痛点与截流选题 | `references/选品与竞品情报.md` | `scripts/intel_radar.py breakdown` |
-| “最近抖音上【XX】好不好做” / “帮我选品看赛道” / “拍图文还是拍长视频” | 扫视频+图文赛道，算清各时长爆款率与收藏率 | `references/选品与竞品情报.md` | `scripts/intel_radar.py track` |
-| “帮我扒一下同行【某某账号】靠什么火的” | 过滤同名假号，扒同行高赞系列与套路 | `references/选品与竞品情报.md` | `scripts/intel_radar.py competitor` |
-| “看看我今天涨粉没” / “复盘一下我的抖音号” | 查真实粉丝数与作品增量，导出 Excel 表格 | `references/增长归因与舆情.md` | `scripts/growth_audit.py snapshot` |
-| “帮我查查评论区有没有漏回的客户或差评” | 自动跳过零评论作品和已回评论，拎出高意向客户与公关风险 | `references/增长归因与舆情.md` | `scripts/growth_audit.py comment-sentinel` |
-| “帮我把这个视频/图片准备好发抖音” / “挂上门店或小程序” / “视频太大压一下” | 压制防超时、组装商业挂载方案，**停在发布前等你点头** | `references/商业发布流水线.md` | `scripts/biz_publish.py` |
-| “帮我搞个自动回私信发商品卡的抖音分身” / “让分身补回漏回的历史评论” / “让分身主动给老客推消息” / “克隆我的声音” | 查分身状态、配商品/服务/小程序卡、本地验收打包、分身补回历史评论、分身主动推送 AI 聊天消息、克隆音色 | `references/分身变现工坊.md` | `scripts/avatar_studio.py` |
+| “帮我拆一下这条抖音” / “看看这条带货视频评论区大家在问啥” | 拆解爆款脚本、提炼买家痛点与截流选题（全版本可用） | `references/选品与竞品情报.md` | `scripts/intel_radar.py breakdown` |
+| “最近抖音上【XX】好不好做” / “帮我扒一下同行【某某账号】” | 赛道选品与对标检索（仅 CLI 1.0.6–1.0.8 可用；1.0.10+ 官方已下线搜索命令，自动引导改为丢链接拆爆款） | `references/选品与竞品情报.md` | `scripts/intel_radar.py track / competitor` |
+| “看看我今天涨粉没” / “复盘一下我的抖音号” | 查真实粉丝数与作品增量，导出 Excel 表格（全版本可用） | `references/增长归因与舆情.md` | `scripts/growth_audit.py snapshot` |
+| “帮我查查评论区有没有漏回的客户或差评” | 自动跳过零评论作品和已回评论，拎出高意向客户与公关风险；回复评论统一走 `avatar comment create` 分身精准回复（全版本可用） | `references/增长归因与舆情.md` | `scripts/growth_audit.py comment-sentinel` |
+| “帮我压一下大视频” / “准备抖音发布方案” | `ffmpeg` 视频压制全版本可用；CLI 命令行上传投稿仅 1.0.6–1.0.8 可用，1.0.10+ 已由官方下线 | `references/商业发布流水线.md` | `scripts/biz_publish.py` |
+| “帮我搞个自动回私信发商品卡的抖音分身” / “让分身补回漏回的历史评论” / “让分身主动给老客推消息” / “克隆我的声音” | 查分身状态、配商品/服务/小程序卡、本地验收打包、分身补回历史评论、分身主动推送 AI 聊天消息、克隆音色（全版本核心王牌） | `references/分身变现工坊.md` | `scripts/avatar_studio.py` |
 | “检查一下抖音工具箱有没有更新” / “帮我体检一下接口” | 探测抖音 CLI 官方新版、安全升级与全接口只读体检 | `references/RSI自进化机制.md` | `scripts/rsi_probe.py` |
 
 ---

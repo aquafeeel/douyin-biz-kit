@@ -127,6 +127,31 @@ def get_cli_version() -> str:
     return match.group(1)
 
 
+def has_cli_command(cmd_parts: list[str]) -> bool:
+    """
+    动态探测当前本机 douyin-open-cli 是否支持指定子命令路径（如 ['search', 'video'] 或 ['video', 'publish']）。
+    用于优雅兼容 v1.0.10+ 移除 search / video upload / video publish / comment create 的变更。
+    """
+    binary = resolve_cli_binary()
+    if not cmd_parts:
+        return True
+    parent = cmd_parts[:-1]
+    target = cmd_parts[-1]
+    try:
+        proc = subprocess.run(
+            [binary, *parent, "--help"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=10,
+        )
+        help_out = proc.stdout + "\n" + proc.stderr
+        return bool(re.search(rf"^\s{{2,}}{re.escape(target)}\s+", help_out, re.MULTILINE))
+    except (OSError, subprocess.SubprocessError):
+        return False
+
+
 def _extract_last_json_object(stdout_text: str) -> dict[str, Any]:
     """从 CLI stdout 中提取最后一个完整 JSON 对象，过滤前面的非 JSON 提示行"""
     text = stdout_text.strip()

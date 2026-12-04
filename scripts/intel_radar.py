@@ -22,6 +22,8 @@ from cli_adapter import (
     DouyinCliError,
     batch_video_get,
     extract_video_id,
+    get_cli_version,
+    has_cli_command,
     run_cli,
     strip_screenshot_urls,
 )
@@ -221,7 +223,15 @@ def cmd_track(
     include_image_text: bool,
     compare_durations: bool,
 ) -> dict[str, Any]:
-    """跨体裁赛道情报雷达：视频搜索 + 图文搜索（自动批量补全互动数据）+ 可选时长分层对比"""
+    """跨体裁赛道情报雷达：视频搜索 + 图文搜索（自动批量补全互动数据）+ 本地时长分层对比"""
+    if not has_cli_command(["search", "video"]):
+        raise DouyinCliError(
+            message=(
+                f"当前本机抖音开放 CLI（v{get_cli_version()}）已由官方移除 search 搜索命令，"
+                "无法执行关键词赛道扫描；请改用「丢链接拆爆款（breakdown）」拆解指定同行视频与评论区。"
+            ),
+            code="CLI_SEARCH_REMOVED",
+        )
     video_items: dict[str, dict[str, Any]] = {}
     image_text_items: dict[str, dict[str, Any]] = {}
     duration_summary: dict[str, dict[str, Any]] = {}
@@ -402,6 +412,14 @@ def cmd_competitor(nickname: str, pages: int) -> dict[str, Any]:
     2. search video 按昵称翻页拉高赞作品，过滤昵称精确匹配项。
     3. 批量 video get 提取 OpenUserId，通过多数票过滤同名杂鱼账号并补齐四项互动比值。
     """
+    if not has_cli_command(["search", "users"]) or not has_cli_command(["search", "video"]):
+        raise DouyinCliError(
+            message=(
+                f"当前本机抖音开放 CLI（v{get_cli_version()}）已由官方移除 search 搜索命令，"
+                "无法按昵称自动检索对标账号；你可以直接把同行代表作链接发给我，走 breakdown 逐条深拆。"
+            ),
+            code="CLI_SEARCH_REMOVED",
+        )
     u_resp = run_cli(["search", "users", "--keyword", nickname, "--count", "8"], timeout=30)
     users = u_resp.payload.get("result") or []
     exact_candidates = [u for u in users if str(u.get("nickname") or "").strip() == nickname.strip()]
