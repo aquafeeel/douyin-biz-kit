@@ -110,6 +110,32 @@
 
 ---
 
+## 关于作者 · 大师兄
+
+本项目由 AI 知识博主与开发者 **大师兄** 开发并持续维护。如果你在使用过程中遇到问题、想要更多 AI 商业实战工具，或想交流抖音增长与 AI 变现玩法，欢迎通过以下方式找到我：
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="assets/qr-wechat.jpg" width="220" alt="大师兄微信" /><br />
+      <b>个人微信：大师兄</b><br />
+      交流合作 / 工具反馈 / 进群领资料
+    </td>
+    <td align="center" width="33%">
+      <img src="assets/qr-gongzhonghao.jpg" width="220" alt="大师兄 Omni-AI 公众号" /><br />
+      <b>公众号：大师兄 Omni-AI</b><br />
+      深度 AI 商业拆解与工具更新通知
+    </td>
+    <td align="center" width="33%">
+      <img src="assets/qr-shipinhao.jpg" width="220" alt="AI邪修实验室 视频号" /><br />
+      <b>视频号：AI邪修实验室</b><br />
+      实战演示与 AI 邪修搞钱玩法
+    </td>
+  </tr>
+</table>
+
+---
+
 ## English
 
 **douyin-biz-kit** is a commercial-focused Agent Skill built on top of Douyin's official **`douyin-open-cli` (v1.0.6+)** for e-commerce operators, creators, and growth teams.
