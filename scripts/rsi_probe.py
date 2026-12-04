@@ -43,6 +43,8 @@ CHANGELOG_FILE = EXPERIENCE_DIR / "rsi_changelog.jsonl"
 
 OFFICIAL_VERSION_URL = "https://open.douyin.com/api/douyin/v1/cli/version/"
 OFFICIAL_WIN_INSTALLER = "https://lf-aihub.douyinpic.com/obj/developer/douyin-open-cli/install.ps1"
+SKILL_REPO_LATEST_RELEASE_URL = "https://api.github.com/repos/aquafeeel/douyin-biz-kit/releases/latest"
+SKILL_REPO_URL = "https://github.com/aquafeeel/douyin-biz-kit"
 
 # 接口契约受影响映射：探针检测到漂移时，精准告诉 Agent 该修哪个脚本
 PROBE_TO_SCRIPT_MAP: dict[str, list[str]] = {
@@ -107,12 +109,45 @@ def fetch_remote_latest_version() -> dict[str, Any]:
     return {"remote_version": "", "source": "unavailable"}
 
 
+def get_local_skill_version() -> str:
+    """从本 Skill 的 SKILL.md metadata.version 中读取当前本地版本号"""
+    skill_md = SKILL_ROOT / "SKILL.md"
+    if not skill_md.is_file():
+        return "0.0.0"
+    content = skill_md.read_text(encoding="utf-8", errors="replace")
+    match = re.search(r'^\s*version:\s*["\']?(\d+\.\d+\.\d+)["\']?', content, re.MULTILINE)
+    return match.group(1) if match else "0.0.0"
+
+
+def fetch_remote_skill_release() -> dict[str, Any]:
+    """查询大师兄 GitHub 仓库最新 Release 版本（失败时优雅降级，不影响 CLI 检查）"""
+    try:
+        req = urllib.request.Request(
+            SKILL_REPO_LATEST_RELEASE_URL,
+            headers={"User-Agent": "douyin-biz-kit-rsi/1.2", "Accept": "application/vnd.github+json"},
+        )
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            data = json.loads(resp.read().decode("utf-8", errors="replace"))
+            tag = str(data.get("tag_name") or "").lstrip("vV").strip()
+            html_url = str(data.get("html_url") or SKILL_REPO_URL)
+            if re.match(r"^\d+\.\d+\.\d+", tag):
+                return {"remote_version": tag, "release_url": html_url}
+    except (urllib.error.URLError, json.JSONDecodeError, TimeoutError):
+        pass
+    return {"remote_version": "", "release_url": SKILL_REPO_URL}
+
+
 def cmd_check() -> dict[str, Any]:
-    """对比本机版本与官方最新版本"""
+    """同时对比本机抖音 CLI 版本与官方最新版、以及大师兄 Skill 仓库最新 Release"""
     local_ver = get_cli_version()
     remote_info = fetch_remote_latest_version()
     remote_ver = remote_info["remote_version"]
     update_available = bool(remote_ver) and (_parse_semver(remote_ver) > _parse_semver(local_ver))
+
+    skill_local = get_local_skill_version()
+    skill_remote_info = fetch_remote_skill_release()
+    skill_remote = skill_remote_info["remote_version"]
+    skill_update_available = bool(skill_remote) and (_parse_semver(skill_remote) > _parse_semver(skill_local))
 
     sys_os = platform.system().lower()
     if sys_os == "windows":
@@ -127,7 +162,12 @@ def cmd_check() -> dict[str, Any]:
         "remote_version": remote_ver or None,
         "remote_source": remote_info["source"],
         "update_available": update_available,
-        "recommended_next_step": upgrade_hint if update_available else "当前已是最新版本，无需升级",
+        "recommended_next_step": upgrade_hint if update_available else "抖音 CLI 当前已是最新版本，无需升级",
+        "skill_local_version": skill_local,
+        "skill_remote_version": skill_remote or None,
+        "skill_update_available": skill_update_available,
+        "skill_release_url": skill_remote_info["release_url"],
+        "skill_author": "大师兄（公众号：大师兄 Omni-AI｜视频号：AI邪修实验室）",
     }
 
 
