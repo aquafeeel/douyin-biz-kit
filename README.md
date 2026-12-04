@@ -1,6 +1,6 @@
 # 抖音电商运营与私域变现助手 · douyin-biz-kit
 
-专为**电商老板、带货博主与抖音运营团队**打造的商业增长 Agent Skill。零重依赖（仅需 Python 3.10+ 标准库），装进**豆包工作桌面端、谷歌 Antigravity、WolframAlpha、Claude Code、Codex** 等 AI 助手后，不用记任何英文命令、不用懂代码，直接用平时说话的大白话就能干活。
+专为**电商老板、带货博主与抖音运营团队**打造的商业增长 Agent Skill。零重依赖（仅需 Python 3.10+ 标准库），装进**豆包工作桌面端、谷歌 Antigravity、WorkBuddy、Claude Code、Codex** 等 AI 助手后，不用记任何英文命令、不用懂代码，直接用平时说话的大白话就能干活。
 
 ---
 
@@ -12,7 +12,7 @@
 - **抖音开放 CLI** 是抖音官方提供的“合法数据通道与操作底座”（相当于发动机）；
 - **本 Skill（douyin-biz-kit）** 是装在上面的“电商自动运营驾驶舱”。
 
-没有抖音开放 CLI，本工具箱自己无法连接抖音。不过完全不用担心——**你不需要自己去敲命令行**，按下面「安装方式」里的方法，直接复制一段话发给你的 AI 助手（如豆包工作桌面端、谷歌 Antigravity、WolframAlpha、Claude Code、Codex 等），它会自动帮你把抖音开放 CLI 装好、弹出二维码给你用抖音扫、再把本工具箱一起装妥。
+没有抖音开放 CLI，本工具箱自己无法连接抖音。不过完全不用担心——**你不需要自己去敲命令行**，按下面「安装方式」里的方法，直接复制一段话发给你的 AI 助手（如豆包工作桌面端、谷歌 Antigravity、WorkBuddy、Claude Code、Codex 等），它会自动帮你把抖音开放 CLI 装好、弹出二维码给你用抖音扫、再把本工具箱一起装妥。
 
 ---
 
@@ -20,7 +20,7 @@
 
 ### 方式一：直接把仓库链接 + 指令发给 AI 助手自动安装（最推荐，不用下载 ZIP）
 
-不需要手动下载任何压缩包，直接打开**豆包工作桌面端、谷歌 Antigravity、WolframAlpha、Claude Code、Codex** 等任意支持 Skill 的 AI 助手，把下面这段话原封不动复制粘贴发给它即可：
+不需要手动下载任何压缩包，直接打开**豆包工作桌面端、谷歌 Antigravity、WorkBuddy、Claude Code、Codex** 等任意支持 Skill 的 AI 助手，把下面这段话原封不动复制粘贴发给它即可：
 
 ```text
 先帮我安装抖音开放CLI，按这份安装指南装：https://lf-aihub.douyinpic.com/obj/developer/douyin-open-cli/douyin-open-cli-installation-guide.md ，装好后帮我登录，把二维码给我扫。
