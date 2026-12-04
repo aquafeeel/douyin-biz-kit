@@ -1,0 +1,1 @@
+{"timestamp": "2026-12-04T13:55:00.873187+00:00", "diff": {"has_changes": true, "version_transition": "1.0.6 -> 1.0.8", "added_commands": ["avatar comment", "avatar comment create", "avatar message", "avatar message send"], "removed_commands": [], "changed_flags": {}, "changed_official_docs": ["SKILL.md", "references/avatar.md"]}}

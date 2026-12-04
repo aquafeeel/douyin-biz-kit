@@ -1,6 +1,6 @@
 {
-  "captured_at": "2026-12-04T11:43:16.654933+00:00",
-  "cli_version": "1.0.6",
+  "captured_at": "2026-12-04T13:55:00.873187+00:00",
+  "cli_version": "1.0.8",
   "command_tree": {
     "<root>": [
       "--help",
@@ -82,6 +82,22 @@
     "avatar biz runtime": [
       "--help"
     ],
+    "avatar comment": [
+      "--help"
+    ],
+    "avatar comment create": [
+      "--comment",
+      "--comment-text",
+      "--create-comment-extra",
+      "--data",
+      "--debug",
+      "--debug-unsafe",
+      "--dry-run",
+      "--help",
+      "--output",
+      "--rich-text-extra",
+      "--yes"
+    ],
     "avatar create": [
       "--async-generate-profile",
       "--biz-extra",
@@ -93,6 +109,23 @@
       "--ignore-auth-check",
       "--output",
       "--profile",
+      "--yes"
+    ],
+    "avatar message": [
+      "--help"
+    ],
+    "avatar message send": [
+      "--biz-id",
+      "--content",
+      "--data",
+      "--debug",
+      "--debug-unsafe",
+      "--dry-run",
+      "--help",
+      "--output",
+      "--params",
+      "--role-type",
+      "--user-id",
       "--yes"
     ],
     "avatar profile": [
@@ -472,7 +505,7 @@
   },
   "official_docs_sha": {
     "references/auth.md": "2fb7cb23a9919186",
-    "references/avatar.md": "b30ae717e64c3394",
+    "references/avatar.md": "f6e9711f0bd36f2c",
     "references/cli.md": "555eb35b88e917ad",
     "references/comment.md": "6908d42a21aaf457",
     "references/history.md": "915008590a74775f",
@@ -480,6 +513,6 @@
     "references/user.md": "6269fc747fa2418b",
     "references/video/publish.md": "578ab8b64d38768f",
     "references/video/read.md": "f08fd0573aef4e3c",
-    "SKILL.md": "dcc97d3935d754a2"
+    "SKILL.md": "acb0cdefd21db594"
   }
 }

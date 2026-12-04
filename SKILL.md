@@ -4,8 +4,8 @@ description: "大师兄 · 抖音商业增长工具箱（AI邪修实验室出品
 metadata:
   author: "大师兄（AI邪修实验室）"
   repository: "https://github.com/aquafeeel/douyin-biz-kit"
-  version: "1.2.0"
-  min_cli_version: "1.0.6"
+  version: "1.3.0"
+  min_cli_version: "1.0.8"
 ---
 
 # 大师兄 · 抖音商业增长工具箱（AI邪修实验室出品）
@@ -53,14 +53,16 @@ metadata:
 | “看看我今天涨粉没” / “复盘一下我的抖音号” | 查真实粉丝数与作品增量，导出 Excel 表格 | `references/增长归因与舆情.md` | `scripts/growth_audit.py snapshot` |
 | “帮我查查评论区有没有漏回的客户或差评” | 自动跳过零评论作品和已回评论，拎出高意向客户与公关风险 | `references/增长归因与舆情.md` | `scripts/growth_audit.py comment-sentinel` |
 | “帮我把这个视频/图片准备好发抖音” / “挂上门店或小程序” / “视频太大压一下” | 压制防超时、组装商业挂载方案，**停在发布前等你点头** | `references/商业发布流水线.md` | `scripts/biz_publish.py` |
-| “帮我搞个自动回私信发商品卡的抖音分身” / “克隆我的声音” | 查分身状态、配商品/服务/小程序卡、本地验收打包、克隆音色 | `references/分身变现工坊.md` | `scripts/avatar_studio.py` |
+| “帮我搞个自动回私信发商品卡的抖音分身” / “让分身补回漏回的历史评论” / “让分身主动给老客推消息” / “克隆我的声音” | 查分身状态、配商品/服务/小程序卡、本地验收打包、分身补回历史评论、分身主动推送 AI 聊天消息、克隆音色 | `references/分身变现工坊.md` | `scripts/avatar_studio.py` |
 | “检查一下抖音工具箱有没有更新” / “帮我体检一下接口” | 探测抖音 CLI 官方新版、安全升级与全接口只读体检 | `references/RSI自进化机制.md` | `scripts/rsi_probe.py` |
 
 ---
 
 ## 开工前与安全底线
 
-1. **先看经验库**：开工前先读 `$SKILL_DIR/experience/经验.md`，避开已知接口坑。
+1. **先看经验库 + 24 小时静默查更新**：
+   - 开工前先读 `$SKILL_DIR/experience/经验.md`，避开已知接口坑；
+   - 顺手跑一次 `python $SKILL_DIR/scripts/rsi_probe.py check --cooldown-hours 24`（24 小时内直接 0 毫秒跳过，不拖慢对话；超过 24 小时自动联网查抖音 CLI 官方新版与大师兄仓库最新 Release）。**没有新版就完全静默不打扰；发现新版时，在交付完本次业务结果后用大白话温和提醒用户，由用户决定是否升级，绝不擅自自动升级。**
 2. **确认登录**：检查登录状态（`douyin-open-cli auth status`），未登录时出二维码让用户用抖音扫码，登录成功后报出当前账号昵称。
 3. **写操作必须二次确认**：上传素材、正式发布、发评/回评、建分身、改人设、开关分身场景、升级工具箱，一律先用大白话把具体方案列给用户看，用户明确说“确认/发吧”才能执行。发布默认永远停在投稿前一步。
 4. **写超时绝不盲目重发**：任何写操作超时或结果不明，先只读查实际状态，严禁自动重试导致重复发视频/重复回评论。

@@ -40,6 +40,7 @@ SKILL_ROOT = Path(__file__).resolve().parent.parent
 EXPERIENCE_DIR = SKILL_ROOT / "experience"
 SNAPSHOT_FILE = EXPERIENCE_DIR / "cli_snapshot.json"
 CHANGELOG_FILE = EXPERIENCE_DIR / "rsi_changelog.jsonl"
+LAST_CHECK_FILE = EXPERIENCE_DIR / ".last_rsi_check"
 
 OFFICIAL_VERSION_URL = "https://open.douyin.com/api/douyin/v1/cli/version/"
 OFFICIAL_WIN_INSTALLER = "https://lf-aihub.douyinpic.com/obj/developer/douyin-open-cli/install.ps1"
@@ -137,8 +138,27 @@ def fetch_remote_skill_release() -> dict[str, Any]:
     return {"remote_version": "", "release_url": SKILL_REPO_URL}
 
 
-def cmd_check() -> dict[str, Any]:
-    """同时对比本机抖音 CLI 版本与官方最新版、以及大师兄 Skill 仓库最新 Release"""
+def cmd_check(cooldown_hours: float = 0.0) -> dict[str, Any]:
+    """
+    同时对比本机抖音 CLI 版本与官方最新版、以及大师兄 Skill 仓库最新 Release。
+    当传入 cooldown_hours > 0 时，若距离上次检查未超过冷却时间则直接秒返跳过，避免拖慢日常对话。
+    """
+    now_dt = datetime.now(timezone.utc)
+    if cooldown_hours > 0 and LAST_CHECK_FILE.is_file():
+        try:
+            last_ts = float(LAST_CHECK_FILE.read_text(encoding="utf-8").strip())
+            elapsed_hours = (now_dt.timestamp() - last_ts) / 3600.0
+            if elapsed_hours < cooldown_hours:
+                return {
+                    "skipped_by_cooldown": True,
+                    "elapsed_hours": round(elapsed_hours, 2),
+                    "cooldown_hours": cooldown_hours,
+                    "update_available": False,
+                    "skill_update_available": False,
+                }
+        except (OSError, ValueError):
+            pass
+
     local_ver = get_cli_version()
     remote_info = fetch_remote_latest_version()
     remote_ver = remote_info["remote_version"]
@@ -149,6 +169,12 @@ def cmd_check() -> dict[str, Any]:
     skill_remote = skill_remote_info["remote_version"]
     skill_update_available = bool(skill_remote) and (_parse_semver(skill_remote) > _parse_semver(skill_local))
 
+    try:
+        EXPERIENCE_DIR.mkdir(parents=True, exist_ok=True)
+        LAST_CHECK_FILE.write_text(str(now_dt.timestamp()), encoding="utf-8")
+    except OSError:
+        pass
+
     sys_os = platform.system().lower()
     if sys_os == "windows":
         upgrade_hint = "python scripts/rsi_probe.py upgrade --yes（内部调用官方 install.ps1 -Force -AddToPath）"
@@ -156,7 +182,8 @@ def cmd_check() -> dict[str, Any]:
         upgrade_hint = "python3 scripts/rsi_probe.py upgrade --yes（内部调用 douyin-open-cli self update）"
 
     return {
-        "checked_at": datetime.now(timezone.utc).isoformat(),
+        "skipped_by_cooldown": False,
+        "checked_at": now_dt.isoformat(),
         "os": sys_os,
         "local_version": local_ver,
         "remote_version": remote_ver or None,
@@ -186,17 +213,17 @@ def cmd_upgrade(confirmed: bool) -> dict[str, Any]:
     if sys_os == "windows":
         tmp_ps1 = Path(tempfile.gettempdir()) / "douyin-open-cli-install-rsi.ps1"
         urllib.request.urlretrieve(OFFICIAL_WIN_INSTALLER, tmp_ps1)
+        # NOTE: 部分 Windows 环境下直接调 powershell.exe -NoProfile 会缺少 Microsoft.PowerShell.Utility（导致 Get-FileHash 找不到），
+        # 因此优先用 pwsh，或显式 Import-Module 后再执行官方安装脚本。
+        import shutil as _shutil
+
+        ps_bin = _shutil.which("pwsh") or "powershell.exe"
+        ps_cmd = (
+            f"Import-Module Microsoft.PowerShell.Utility -ErrorAction SilentlyContinue; "
+            f"& '{tmp_ps1}' -Force -AddToPath"
+        )
         proc = subprocess.run(
-            [
-                "powershell.exe",
-                "-NoProfile",
-                "-ExecutionPolicy",
-                "Bypass",
-                "-File",
-                str(tmp_ps1),
-                "-Force",
-                "-AddToPath",
-            ],
+            [ps_bin, "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", ps_cmd],
             capture_output=True,
             text=True,
             encoding="utf-8",
@@ -478,7 +505,13 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="douyin-biz-kit RSI 版本探测与自进化探针")
     sub = parser.add_subparsers(dest="action", required=True)
 
-    sub.add_parser("check", help="检查本机与官方最新版本差异")
+    p_chk = sub.add_parser("check", help="检查本机与官方最新版本差异（支持 24 小时静默冷却）")
+    p_chk.add_argument(
+        "--cooldown-hours",
+        type=float,
+        default=0.0,
+        help="冷却小时数（如 24），冷却期内直接跳过联网检查；0 表示强制立即检查",
+    )
 
     p_up = sub.add_parser("upgrade", help="升级本机 CLI（需显式传入 --yes）")
     p_up.add_argument("--yes", action="store_true", help="明确确认执行系统升级")
@@ -491,7 +524,7 @@ def main() -> None:
     args = parser.parse_args()
     try:
         if args.action == "check":
-            out = cmd_check()
+            out = cmd_check(cooldown_hours=args.cooldown_hours)
         elif args.action == "upgrade":
             out = cmd_upgrade(confirmed=args.yes)
         elif args.action == "snapshot":
