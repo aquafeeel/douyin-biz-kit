@@ -1,0 +1,136 @@
+name: Watch Douyin Open CLI (RSI Sentinel)
+
+on:
+  schedule:
+    # 每天北京时间 09:00 与 21:00 自动云端巡检
+    - cron: "0 1,13 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check-douyin-cli:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout douyin-biz-kit
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check remote Douyin CLI version against repo baseline
+        id: ver
+        run: |
+          python3 - << 'PY'
+          import json, os, re, urllib.request
+          from pathlib import Path
+
+          snap_path = Path("experience/cli_snapshot.json")
+          baseline = json.loads(snap_path.read_text(encoding="utf-8")).get("cli_version", "0.0.0")
+
+          remote = ""
+          url = "https://open.douyin.com/api/douyin/v1/cli/version/"
+          for hdrs in (
+              {"User-Agent": "douyin-biz-kit-ci/1.0"},
+              {"User-Agent": "douyin-biz-kit-ci/1.0", "x-tt-env": "ppe_20261123212427", "x-use-ppe": "1"},
+          ):
+              try:
+                  req = urllib.request.Request(url, headers=hdrs)
+                  with urllib.request.urlopen(req, timeout=15) as resp:
+                      data = json.loads(resp.read().decode("utf-8", errors="replace"))
+                      cand = str((data.get("data") or {}).get("latest_version") or "").strip()
+                      if re.match(r"^\d+\.\d+\.\d+", cand):
+                          remote = cand
+                          break
+              except Exception:
+                  continue
+
+          def semver(v: str):
+              return tuple(int(x) for x in v.split("-")[0].split(".") if x.isdigit())
+
+          has_new = bool(remote) and semver(remote) > semver(baseline)
+          print(f"baseline={baseline}, remote={remote}, has_new={has_new}")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write(f"baseline={baseline}\n")
+              f.write(f"remote={remote}\n")
+              f.write(f"has_new={'true' if has_new else 'false'}\n")
+          PY
+
+      - name: Check if alert Issue already exists for this version
+        if: steps.ver.outputs.has_new == 'true'
+        id: dup
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE="[RSI 警报] 抖音开放 CLI 已更新至 v${{ steps.ver.outputs.remote }}"
+          EXISTING=$(gh issue list --repo "${{ github.repository }}" --state all --search "$TITLE in:title" --json number --jq 'length')
+          echo "existing=$EXISTING"
+          if [ "$EXISTING" -gt 0 ]; then
+            echo "already_opened=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "already_opened=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install latest Douyin CLI on runner and run full RSI snapshot Diff
+        if: steps.ver.outputs.has_new == 'true' && steps.dup.outputs.already_opened == 'false'
+        run: |
+          tmp_dir="$(mktemp -d)"
+          curl --fail --location --proto '=https' --proto-redir '=https' \
+            'https://lf-aihub.douyinpic.com/obj/developer/douyin-open-cli/install.sh' \
+            --output "$tmp_dir/install.sh"
+          sh "$tmp_dir/install.sh"
+          export PATH="$HOME/.local/bin:$PATH"
+          douyin-open-cli --version
+          python3 scripts/rsi_probe.py snapshot > /tmp/rsi_diff.json
+          cat /tmp/rsi_diff.json
+
+      - name: Open GitHub Issue with human-readable RSI Diff report
+        if: steps.ver.outputs.has_new == 'true' && steps.dup.outputs.already_opened == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - << 'PY'
+          import json
+          from pathlib import Path
+
+          data = json.loads(Path("/tmp/rsi_diff.json").read_text(encoding="utf-8"))
+          diff = data.get("diff_against_baseline") or {}
+          added = diff.get("added_commands") or []
+          removed = diff.get("removed_commands") or []
+          flags = diff.get("changed_flags") or {}
+          docs = diff.get("changed_official_docs") or []
+
+          lines = [
+              f"## 抖音开放 CLI 发现新版本：`{diff.get('version_transition', data.get('cli_version'))}`",
+              "",
+              f"- 当前仓库基线已扫描命令数：`{data.get('command_count')}`",
+              f"- 是否有能力/文档变更：`{'是' if diff.get('has_changes') else '否'}`",
+              "",
+              "### 1. 新增命令（重点关注是否有新商业能力）",
+              *( [f"- `{c}`" for c in added] if added else ["- 无新增命令"] ),
+              "",
+              "### 2. 移除/废弃命令",
+              *( [f"- `{c}`" for c in removed] if removed else ["- 无移除命令"] ),
+              "",
+              "### 3. 参数变更",
+              *( [f"- `{k}`: 新增 `{v.get('added')}` / 移除 `{v.get('removed')}`" for k, v in flags.items()] if flags else ["- 无参数变更"] ),
+              "",
+              "### 4. 变动的官方文档文件",
+              *( [f"- `{d}`" for d in docs] if docs else ["- 无文档变化"] ),
+              "",
+              "---",
+              "### 老板决策建议",
+              "- 若**仅有文档微调或无新增命令**：通常为官方小补丁，可暂不发版。",
+              "- 若**出现高价值新命令或破坏性参数变更**：在本地对 AI 助手说「帮我升级抖音 CLI 到最新版并跑一遍 RSI 体检」，即可完成适配并发布新版本。",
+          ]
+          Path("/tmp/issue_body.md").write_text("\n".join(lines), encoding="utf-8")
+          PY
+
+          gh issue create \
+            --repo "${{ github.repository }}" \
+            --title "[RSI 警报] 抖音开放 CLI 已更新至 v${{ steps.ver.outputs.remote }}" \
+            --body-file /tmp/issue_body.md
