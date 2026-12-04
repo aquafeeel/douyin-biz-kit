@@ -1,0 +1,77 @@
+{
+  "brand_name": "示例品牌名",
+  "first_onboarding": "你好呀！我是示例品牌的 AI 助理，可以直接问我产品价格、预约服务，或者点下方快捷问题领取资料～",
+  "returning_onboarding": "欢迎回来！上次聊的还满意吗？今天想了解新品还是直接领优惠入口？",
+  "suggestions": [
+    "看看热销商品",
+    "怎么预约服务",
+    "推荐最火的教程视频"
+  ],
+  "fallback_reply": "收到！回复「商品」「服务」「小程序」或「视频」，我直接把对应卡片发给你～",
+  "private_fallback_reply": "我在呢！回复「商品」「服务」「小程序」我直接把官方卡片甩给你，方便直达～",
+  "comment_skip_keywords": ["骗人", "假货", "投诉", "退钱", "版权", "侵权", "报价", "合同"],
+  "comment_inquiry_reply": "感谢咨询！具体入口和明细可以直接私信我，或者点我头像进 AI 聊天窗一键领取～",
+  "comment_default_reply": "感谢支持！有问题随时留言交流～",
+  "rules": [
+    {
+      "keywords": ["商品", "买", "链接", "橱窗"],
+      "reply_text": "这是我们的主推款，直接点下方橱窗商品卡下单即可：",
+      "comment_reply": "商品入口已备好，点我主页橱窗或私信回复「商品」直接弹出卡片～",
+      "cards": [
+        {
+          "type": "product",
+          "product_id": "请替换为真实商品十进制ID字符串",
+          "author_id": "请替换为真实作者十进制ID字符串",
+          "product_type": 2
+        }
+      ]
+    },
+    {
+      "keywords": ["服务", "预约", "咨询", "价格"],
+      "reply_text": "我们目前提供以下标准服务，点击即可查看详情与预约：",
+      "cards": [
+        {
+          "type": "service_card",
+          "title": "精选服务列表",
+          "service_list": [
+            {
+              "rich_title": { "text_parts": [{ "text": "1对1 深度诊断咨询" }] },
+              "subtitle": "60 分钟语音 + 落地方案文档",
+              "icon": "https://请替换为可访问的HTTPS图标地址.png",
+              "price": "299",
+              "price_unit": "元",
+              "price_right_text": "/次",
+              "router": "https://请替换为当前场景允许的真实跳转地址"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keywords": ["小程序", "领资料", "工具"],
+      "reply_text": "点击下方小程序卡片直接进入：",
+      "cards": [
+        {
+          "type": "microapp_card",
+          "title": "品牌官方小程序",
+          "subtitle": "一键领取资料与专属福利",
+          "icon": "https://请替换为可访问的HTTPS图标地址.png",
+          "router": "请替换为真实小程序跳转router",
+          "tags": [
+            { "text": "官方直达", "text_color": "#FFFFFF", "bg_color": "#FE2C55" }
+          ]
+        }
+      ]
+    },
+    {
+      "keywords": ["视频", "教程", "代表作"],
+      "reply_text": "这条视频讲得最透彻，先看它：",
+      "cards": [
+        {
+          "type": "aweme_video",
+          "src": "请替换为真实抖音作品十进制ID字符串"
+        }
+      ]
+    }
+  ]
+}
